@@ -14,3 +14,8 @@ Route::get('/users/{id}', [UserController::class, 'show']);
 
 Route::apiResource('/users', UserController::class);
 Route::apiResource('/companies', CompanyController::class);
+Route::middleware(['auth', 'check.permissions:editar_usuario,excluir_usuario'])->group(function () {
+    Route::get('/admin/users', function () {
+        return "Acesso concedido!";
+    });
+});
